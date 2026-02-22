@@ -1,0 +1,43 @@
+# Default rocket demonstrator parameters (simplified model)
+# Mass, CG and inertias are functions of thrust / propellant state
+
+name: "LE-1 Demonstrator"
+
+# Physical dimensions [m]
+length: 1.0
+diameter: 0.15
+
+# Mass model: m = m_dry + m_prop, m_prop decreases with burn
+# Linear burn: m_prop(t) = m_prop_0 * (1 - t / t_burn_max) when thrust > 0
+mass_dry: 15.0          # kg
+mass_propellant_initial: 5.0   # kg
+mass_initial: 20.0      # kg (dry + prop)
+
+# Propellant consumption vs thrust (simplified: m_dot = thrust / (Isp * g0))
+Isp: 200.0              # s
+g0: 9.80665             # m/s^2
+
+# Thrust limits [N]
+thrust_min: 50.0        # idle / minimum stable
+thrust_max: 250.0       # max thrust
+
+# TVC (Thrust Vector Control)
+tvc_max_gimbal_angle_deg: 8.0   # max gimbal angle [deg]
+tvc_moment_arm: 0.4     # distance from gimbal pivot to CG approx [m]
+
+# Center of gravity: moves as propellant burns (simplified linear in mass)
+# CG from nose [m]: cg = cg_dry + (cg_prop - cg_dry) * (m_prop / m_prop_0)
+cg_dry_fraction: 0.55   # fraction of length from nose to dry CG
+cg_prop_fraction: 0.65 # fraction of length from nose to propellant CG
+
+# Moments of inertia [kg*m^2] - simplified as linear in mass for same shape
+# I = I_dry + (I_full - I_dry) * (m_prop / m_prop_0)
+Ixx_initial: 0.5
+Iyy_initial: 2.0
+Izz_initial: 2.0
+Ixx_dry: 0.35
+Iyy_dry: 1.4
+Izz_dry: 1.4
+
+# Gravity
+gravity: 9.80665
