@@ -77,6 +77,37 @@ def get_controls(t: float, y: np.ndarray) -> tuple[float, float]:
 
 Use this to plug in your own controller or to generate data for an AI-based controller (e.g. record `(t, y, thrust, gimbal)` from `SimulationResult`).
 
+## LTI control-loop analysis (step, Bode, Nyquist)
+
+For transfer-function based control analysis, use:
+
+```bash
+python control_loop_analysis.py
+```
+
+This script generates and saves a figure with:
+
+- Step response (time plot with response-time annotations)
+- Bode magnitude and phase
+- Nyquist plot
+
+By default, it uses built-in parameters in `control_loop_analysis.py`.
+To make updates easier for design iterations, you can also use YAML:
+
+```bash
+python control_loop_analysis.py --config config/control_loop_example.yaml
+```
+
+Use `--show` to open the plot window interactively.
+
+### What to edit
+
+- `numerator` / `denominator`: transfer function coefficients (descending powers of \(s\))
+- `initial_state`: programmable starting condition (state-space initial conditions)
+- `step_amplitude`, `step_time`, `input_offset`: input profile
+- `t_end`, `dt`: time-window resolution
+- `w_min`, `w_max`, `w_points`: frequency sweep for Bode/Nyquist
+
 ## Next steps (not in this repo yet)
 
 - Hover-specific scenarios and data export (e.g. CSV/Parquet) for training.
