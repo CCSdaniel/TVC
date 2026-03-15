@@ -1,0 +1,30 @@
+# Example configuration for control_loop_analysis.py
+# Transfer function:
+#   G(s) = numerator(s) / denominator(s)
+# Coefficients are listed in descending powers of s.
+
+numerator: [20.0]
+denominator: [1.0, 6.0, 11.0, 6.0]
+
+# Initial condition in state-space coordinates.
+# Length must match system order (here: 3). Use [] for zero-state.
+initial_state: [0.0, 0.0, 0.0]
+
+# Input profile: u(t) = input_offset + step_amplitude * 1(t - step_time)
+input_offset: 0.0
+step_amplitude: 1.0
+step_time: 0.2
+
+# Time-domain simulation
+t_end: 8.0
+dt: 0.002
+
+# Frequency-domain range (rad/s)
+w_min: 0.01
+w_max: 1000.0
+w_points: 3000
+
+# Output controls
+output_dir: outputs
+output_name: control_loop_example
+show_plots: false
